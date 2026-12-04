@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINFIRE — the word game where the alphabet burns</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ======================= TITLE / HOW TO PLAY ======================= -->
+  <section id="screen-title" class="screen">
+    <h1 class="logo">CHAIN<span class="ember">FIRE</span></h1>
+    <p class="tagline">The word game where the alphabet burns down as you play.</p>
+
+    <div class="howto panel">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Chain words.</strong> Each word you play must <em>start with the last letter</em> of the word before it. GARDEN ends in N, so you might play <b>NECTAR</b>, then <b>RIVER</b>, then…</li>
+        <li><strong>But the alphabet is burning.</strong> Every letter inside a word you play gets hotter (the dots under each letter below track it). A letter used inside <b>6 different words</b> <span class="burn-word">burns out</span>: it can never appear inside a word again. Only the letter you must start with is fireproof — it may always open your word, and it never heats up.</li>
+        <li><strong>Don't get cornered.</strong> The counter shows how many words are still possible. At zero, the fire wins. A wrong or unknown word costs a strike — <b>3 strikes</b> (or 3 timeouts) ends the game.</li>
+        <li><strong>Score.</strong> Each letter is a point; rare letters <b>J Q X Z</b> are worth +2 each. Every 5 words chained raises your multiplier. A hint costs 10 points.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> type with your keyboard and press <kbd>Enter</kbd> to play a word. Mouse works too — click the letter tiles to spell. <b>Hint</b> and <b>Rules</b> buttons are below the board.</p>
+    </div>
+
+    <button id="btn-start" class="big-btn">▶ Start the chain</button>
+    <p class="fineprint">One short game, about two minutes. No network, no install — just you and a burning alphabet.</p>
+  </section>
+
+  <!-- ============================ GAME ============================ -->
+  <section id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item">Score <strong id="hud-score">0</strong></div>
+      <div class="hud-item">Chain <strong id="hud-chain">0</strong></div>
+      <div class="hud-item">Multiplier <strong id="hud-mult">×1</strong></div>
+      <div class="hud-item">Strikes <strong id="hud-strikes" class="strikes"></strong></div>
+    </header>
+    <div class="timer-track"><div id="timer-bar"></div></div>
+
+    <div class="chain-line">
+      <div class="last-word" id="last-word">—</div>
+      <div class="arrow">ends in</div>
+      <div class="next-letter" id="next-letter">?</div>
+    </div>
+    <p id="remaining" class="remaining"></p>
+
+    <div class="input-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="none"
+             spellcheck="false" placeholder="Type a word…" maxlength="24">
+      <button id="btn-play" class="big-btn small">Play</button>
+      <button id="btn-hint" class="ghost-btn">Hint (−10)</button>
+      <button id="btn-rules" class="ghost-btn">Rules</button>
+    </div>
+    <p id="message" class="message" role="status"></p>
+
+    <div id="alphabet" class="alphabet" aria-label="Alphabet heat map"></div>
+
+    <h3 class="history-title">Your chain</h3>
+    <div id="history" class="history"></div>
+  </section>
+
+  <!-- ========================== GAME OVER ========================== -->
+  <section id="screen-over" class="screen hidden">
+    <h1 class="logo small-logo">CHAIN<span class="ember">FIRE</span></h1>
+    <h2 id="over-title">The fire wins this time.</h2>
+    <p id="over-reason" class="over-reason"></p>
+    <div class="final-stats panel">
+      <div>Final score <strong id="final-score">0</strong></div>
+      <div>Words chained <strong id="final-chain">0</strong></div>
+      <div>Letters burned <strong id="final-burned">0</strong></div>
+      <div>Best score <strong id="final-best">0</strong></div>
+    </div>
+    <p id="over-chain" class="over-chain"></p>
+    <button id="btn-again" class="big-btn">↻ Play again</button>
+  </section>
+
+  <!-- ========================= RULES OVERLAY ========================= -->
+  <div id="rules-overlay" class="overlay hidden">
+    <div class="howto panel overlay-panel">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Chain words:</strong> each word starts with the last letter of the word before it.</li>
+        <li><strong>Letters burn:</strong> a letter used inside 6 different words burns out and can't appear inside a word again. The letter you must start with is fireproof as an opener and never heats up.</li>
+        <li><strong>3 strikes</strong> (wrong words or timeouts) ends the game — and if no word is possible, the fire wins on the spot.</li>
+        <li><strong>Score:</strong> 1 point per letter, +2 for J Q X Z, multiplier grows every 5 words. Hint costs 10 points.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> keyboard + <kbd>Enter</kbd>, or click letter tiles to spell, then Play.</p>
+      <button id="btn-close-rules" class="big-btn small">Back to the game</button>
+    </div>
+  </div>
+
+</main>
+<script src="src/words.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
